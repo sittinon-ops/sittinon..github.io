@@ -1,0 +1,103 @@
+import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+
+export default function AffiliateBlog() {
+  const posts = [
+    {
+      title: "Top 5 Laptops for Remote Work (2026)",
+      excerpt: "We tested the best laptops for productivity, battery life, and performance.",
+    },
+    {
+      title: "Best Budget Smartphones Right Now",
+      excerpt: "Affordable devices that still deliver premium-level experience.",
+    },
+    {
+      title: "Top Tools to Make Passive Income Online",
+      excerpt: "A curated list of platforms that actually generate income in 2026.",
+    },
+  ];
+
+  return (
+    <div className="bg-gray-50 min-h-screen">
+      {/* Header */}
+      <header className="bg-white shadow-sm sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto flex justify-between items-center p-4">
+          <h1 className="text-2xl font-bold">Affiliate Insider</h1>
+          <nav className="space-x-6 text-sm">
+            <a href="#" className="hover:text-gray-600">Home</a>
+            <a href="#" className="hover:text-gray-600">Reviews</a>
+            <a href="#" className="hover:text-gray-600">Guides</a>
+            <a href="#" className="hover:text-gray-600">Deals</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="max-w-6xl mx-auto p-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-white rounded-2xl shadow-md p-8"
+        >
+          <h2 className="text-3xl font-bold mb-4">
+            Latest Reviews & Affiliate Deals
+          </h2>
+          <p className="text-gray-600 mb-6">
+            Discover unbiased reviews, comparisons, and the best deals curated for smart buyers.
+          </p>
+          <Button className="rounded-2xl">Explore Now</Button>
+        </motion.div>
+      </section>
+
+      {/* Posts Grid */}
+      <section className="max-w-6xl mx-auto p-6 grid md:grid-cols-3 gap-6">
+        {posts.map((post, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+          >
+            <Card className="rounded-2xl shadow-sm hover:shadow-md transition">
+              <CardContent className="p-5">
+                <h3 className="text-lg font-semibold mb-2">{post.title}</h3>
+                <p className="text-gray-600 text-sm mb-4">{post.excerpt}</p>
+                <Button variant="outline" className="rounded-xl">
+                  Read More
+                </Button>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </section>
+
+      {/* Newsletter */}
+      <section className="bg-white mt-10 py-10">
+        <div className="max-w-3xl mx-auto text-center">
+          <h3 className="text-2xl font-bold mb-3">Join Our Newsletter</h3>
+          <p className="text-gray-600 mb-5">
+            Get the latest deals and product insights directly to your inbox.
+          </p>
+          <div className="flex gap-2 justify-center">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              className="border rounded-xl p-2 w-64"
+            />
+            <Button className="rounded-xl">Subscribe</Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black text-white mt-10">
+        <div className="max-w-6xl mx-auto p-6 text-sm flex justify-between">
+          <p>© 2026 Affiliate Insider</p>
+          <p>Affiliate Disclosure: We may earn commissions from links.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
